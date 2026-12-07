@@ -1,0 +1,27 @@
+# Publish to npm when a version tag is pushed, via npm trusted publishing (OIDC).
+# No npm token exists anywhere: GitHub proves the workflow's identity to npm per run.
+# One-time setup on npmjs.com: cairns → Settings → Trusted Publisher → GitHub Actions,
+# organization "buzzwordmojo", repository "cairns", workflow "publish.yml".
+# Release: bump package.json, commit, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+name: publish
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write # required for trusted publishing
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
+      - run: bun install --frozen-lockfile
+      - name: Tag must match package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm publish --provenance # prepublishOnly runs typecheck, tests, build

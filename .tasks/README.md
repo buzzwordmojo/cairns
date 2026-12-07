@@ -14,6 +14,12 @@ the source of truth is each task's `task.md` and append-only `log.ndjson`.
 | [`t-2jppgtktpypzt0`](tasks/t-2jppgtktpypzt0/task.md) | 2026-09-30 |  | 12 | cairn related never answers from an index older than HEAD without saying so |
 | [`t-2g4835yb84gr01`](tasks/t-2g4835yb84gr01/task.md) | 2026-08-30 | 1 | 6 | Revisit whether closed tasks should move to a .done folder |
 
+## Open (1)
+
+| Task | Created | Title |
+| --- | --- | --- |
+| [`t-2r9krcw5te540p`](tasks/t-2r9krcw5te540p/task.md) | 2026-12-07 | Set up npm trusted publishing so a version tag publishes cairns |
+
 <details>
 <summary><b>Dead ends (10)</b></summary>
 
