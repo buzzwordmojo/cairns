@@ -5,6 +5,10 @@ A repo-native task board that doubles as memory for coding agents.
 A cairn is a stack of stones left on a route so the next person through knows the
 way — including where the trail does not go.
 
+cairns is part of Tidework, a small set of modules for working with AI agents on a daily
+rhythm. The others are Nightshift, which builds armed tasks overnight, and Wrackline, which turns
+the results into a few numbered decisions each morning. cairns stands on its own.
+
 > Status: v0.0.2 — an early release. The CLI, the interactive board and the
 > rendered board page work end to end, but the interface is still settling.
 > Expect breaking changes.
